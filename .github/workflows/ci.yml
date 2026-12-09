@@ -30,8 +30,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
       - run: npm test
@@ -43,25 +43,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
+      # Its output ends with the preview's address.
       - name: Create or update the preview
-        run: |
-          set -o pipefail
-          out="$($WRANGLER preview --name "pr-${{ github.event.pull_request.number }}" --json)"
-          url="$(printf '%s' "$out" | jq -er '.preview.urls[0]')"
-          echo "Preview: $url"
-          echo "Preview: $url" >> "$GITHUB_STEP_SUMMARY"
+        run: $WRANGLER preview --name "pr-${{ github.event.pull_request.number }}"
 
   delete-preview:
     if: github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
       - run: $WRANGLER preview delete --name "pr-${{ github.event.pull_request.number }}" --skip-confirmation
@@ -72,8 +68,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
       - run: $WRANGLER deploy
